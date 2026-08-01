@@ -35,12 +35,12 @@ The following media players are known to implement the sending end of the interf
 
 The MsnMsgrUiManager Now Playing interface is rather straightforward. The sender program (the media player) sends a [WM_COPYDATA](http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx)\(\) message to any and all windows matching the `MsnMsgrUiManager` window class using the [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)\(\)  function.
 
-The [http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx](WM_COPYDATA) message type requires the use of the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx](COPYDATASTRUCT) struct, which has three defined elements:
-  * dwData, which indicates the data type. This should be 1351 when sending updates to the media player.
-  * cbData, which indicates the length of the data buffer (in bytes) pointed to by lpData, and finally
-  * lpData, which is a pointer to a buffer containing the data to be passed via [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx](SendMessage)()
+The [WM_COPYDATA](http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx) message type requires the use of the [COPYDATASTRUCT](http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx) struct, which has three defined elements:
+  * `dwData`, which indicates the data type. This should be 1351 when sending updates to the media player.
+  * `cbData`, which indicates the length of the data buffer (in bytes) pointed to by `lpData`, and finally
+  * `lpData`, which is a pointer to a buffer containing the data to be passed via [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)\(\)
 
-The actual message data passed via lpData is a wide-character string, terminated by a null character. The data fields are delimited by literal wide-character "\0" (literal backslash and literal zero, NOT a null-value wide character).
+The actual message data passed via lpData is a wide-character string, terminated by a null character. The data fields are delimited by literal wide-character `\0` (literal backslash and literal zero, NOT a null-value wide character).
 
 The fields are described below:
 1.   `[iTunes extension]` Player name. If you don't really care, leave it empty.
@@ -53,7 +53,7 @@ The fields are described below:
 8.   WMContentID. This is the string "WMContentID".
 
 So, in order, the final string looks like this (remember, this is entirely literals, nothing here is really escaped):
-"1\02\03\04\05\06\07\08\0" 
+`1\02\03\04\05\06\07\08\0` 
 
 Now, assume the following information:
 
@@ -65,17 +65,17 @@ Now, assume the following information:
 
 Then you would get the string:
 
-"PsyMP3\0Music\01\0PsyMP3: {1} - {0}\0Through The Fire And Flames\0Dragonforce\0Inhuman Rampage\0WMContentID\0".
+`PsyMP3\0Music\01\0PsyMP3: {1} - {0}\0Through The Fire And Flames\0Dragonforce\0Inhuman Rampage\0WMContentID\0`.
 
 The format string is only used by Windows Live Messenger, and it would set the display on Windows Live Messenger to say "PsyMP3: Dragonforce - Through The Fire And Flames". 
 
-You could omit the opening "PsyMP3" and start off with the first "\0"; the player name field there is an extension that originates from iTunes.
+You could omit the opening `PsyMP3` and start off with the first `\0`; the player name field there is an extension that originates from iTunes.
 
 Remember to escape the backslash in C strings, e.g. "\\\\0" in C (to get literal "\0")
 
-Once you have the string formatted, set the lpData element in the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx COPYDATASTRUCT] struct to be the pointer to the message string. Set the cpData field to be length of the string, in characters, doubled, with two added after that, or in C, (([http://msdn.microsoft.com/en-us/library/78zh94ax(VS.80).aspx wcslen](message) `*` 2) + 2). Finally, set the dwData element to 1351.
+Once you have the string formatted, set the `lpData` element in the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx COPYDATASTRUCT] struct to be the pointer to the message string. Set the `cpData` field to be length of the string, in characters, doubled, with two added after that, or in C, (([wcslen](http://msdn.microsoft.com/en-us/library/78zh94ax(VS.80).aspx)(message) `*` 2) + 2). Finally, set the `dwData` element to 1351.
 
-Once you have the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx COPYDATASTRUCT] structure filled out, now it's time to pass it to the instant messenger application via [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx SendMessage](). The first argument to [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx SendMessage]() will be the window handle to the messenger window (which you should have found using either [http://msdn.microsoft.com/en-us/library/ms633499(VS.85).aspx FindWindow]() or preferably [http://msdn.microsoft.com/en-us/library/ms633500(VS.85).aspx FindWindowEx]()). The second argument, the message type, is [http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx WM_COPYDATA], while the wParam argument (the third argument) is the hWnd of your program's window - you can set this to 0 if it is not applicable. The lParam argument (final argument for [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx SendMessage]) will be the pointer to the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx COPYDATASTRUCT] structure.
+Once you have the [COPYDATASTRUCT](http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx) structure filled out, now it's time to pass it to the instant messenger application via [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)(). The first argument to [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)() will be the window handle to the messenger window (which you should have found using either [FindWindow](http://msdn.microsoft.com/en-us/library/ms633499(VS.85).aspx)\(\) or preferably [FindWindowEx](http://msdn.microsoft.com/en-us/library/ms633500(VS.85).aspx)\(\)). The second argument, the message type, is [WM_COPYDATA](http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx), while the wParam argument (the third argument) is the hWnd of your program's window - you can set this to 0 if it is not applicable. The lParam argument (final argument for [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)) will be the pointer to the [COPYDATASTRUCT](http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx) structure.
 
 To clear the now playing from the messenger, send a message string with field 3 being "0" instead of "1".
 
