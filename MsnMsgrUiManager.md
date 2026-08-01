@@ -25,11 +25,11 @@ The following media players are known to implement the sending end of the interf
   * [iTunes](http://www.apple.com/itunes)
   * [Last.fm Client](http://www.last.fm/download)
   * [OpenPandora](http://getopenpandora.appspot.com/)
-  * [http://mpc-hc.sourceforge.net/ Media Player Classic Home Cinema]
-  * [http://getsongbird.com/ Songbird] (via the [http://addons.songbirdnest.com/addon/1204 LiveTweeter] extension)
-  * [http://www.spotify.com/ Spotify]
-  * [http://wwwct.ttplayer.com/index.html TTPlayer]
-  * [http://www.videolan.org/vlc/ VLC (VideoLan Client) Media Player]
+  * [Media Player Classic Home Cinema](http://mpc-hc.sourceforge.net/)
+  * [Songbird](http://getsongbird.com/) (via the [LiveTweeter](http://addons.songbirdnest.com/addon/1204) extension)
+  * [Spotify](http://www.spotify.com/)
+  * [TTPlayer](http://wwwct.ttplayer.com/index.html)
+  * [VLC (VideoLan Client) Media Player](http://www.videolan.org/vlc/)
 
 # Details
 
@@ -71,9 +71,9 @@ The format string is only used by Windows Live Messenger, and it would set the d
 
 You could omit the opening `PsyMP3` and start off with the first `\0`; the player name field there is an extension that originates from iTunes.
 
-Remember to escape the backslash in C strings, e.g. "\\\\0" in C (to get literal "\0")
+Remember to escape the backslash in C strings, e.g. `\\0` in C (to get literal `\0`)
 
-Once you have the string formatted, set the `lpData` element in the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx COPYDATASTRUCT] struct to be the pointer to the message string. Set the `cpData` field to be length of the string, in characters, doubled, with two added after that, or in C, (([wcslen](http://msdn.microsoft.com/en-us/library/78zh94ax(VS.80).aspx)(message) `*` 2) + 2). Finally, set the `dwData` element to 1351.
+Once you have the string formatted, set the `lpData` element in the [COPYDATASTRUCT](http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx) struct to be the pointer to the message string. Set the `cpData` field to be length of the string, in characters, doubled, with two added after that, or in C, `((`[wcslen](http://msdn.microsoft.com/en-us/library/78zh94ax(VS.80).aspx)`(message) * 2) + 2)`. Finally, set the `dwData` element to 1351.
 
 Once you have the [COPYDATASTRUCT](http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx) structure filled out, now it's time to pass it to the instant messenger application via [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)(). The first argument to [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)() will be the window handle to the messenger window (which you should have found using either [FindWindow](http://msdn.microsoft.com/en-us/library/ms633499(VS.85).aspx)\(\) or preferably [FindWindowEx](http://msdn.microsoft.com/en-us/library/ms633500(VS.85).aspx)\(\)). The second argument, the message type, is [WM_COPYDATA](http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx), while the wParam argument (the third argument) is the hWnd of your program's window - you can set this to 0 if it is not applicable. The lParam argument (final argument for [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)) will be the pointer to the [COPYDATASTRUCT](http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx) structure.
 
