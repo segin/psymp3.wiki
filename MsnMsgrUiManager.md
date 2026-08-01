@@ -21,10 +21,10 @@ Libraries that implement the receiver interface on the behalf of a messenger or 
 
 The following media players are known to implement the sending end of the interface:
   * *PsyMP3*
-  * [http://www.microsoft.com/windows/windowsmedia/player/ Windows Media Player]
-  * [http://www.apple.com/itunes iTunes]
-  * [http://www.last.fm/download Last.fm Client]
-  * [http://getopenpandora.appspot.com/ OpenPandora]
+  * [Windows Media Player](http://www.microsoft.com/windows/windowsmedia/player/)
+  * [iTunes](http://www.apple.com/itunes)
+  * [Last.fm Client](http://www.last.fm/download)
+  * [OpenPandora](http://getopenpandora.appspot.com/)
   * [http://mpc-hc.sourceforge.net/ Media Player Classic Home Cinema]
   * [http://getsongbird.com/ Songbird] (via the [http://addons.songbirdnest.com/addon/1204 LiveTweeter] extension)
   * [http://www.spotify.com/ Spotify]
@@ -33,7 +33,7 @@ The following media players are known to implement the sending end of the interf
 
 # Details
 
-The MsnMsgrUiManager Now Playing interface is rather straightforward. The sender program (the media player) sends a [http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx](WM_COPYDATA) message to any and all windows matching the MsnMsgrUiManager window class using the [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx](SendMessage)()  function.
+The MsnMsgrUiManager Now Playing interface is rather straightforward. The sender program (the media player) sends a [WM_COPYDATA](http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx)\(\) message to any and all windows matching the `MsnMsgrUiManager` window class using the [SendMessage](http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx)\(\)  function.
 
 The [http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx](WM_COPYDATA) message type requires the use of the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx](COPYDATASTRUCT) struct, which has three defined elements:
   * dwData, which indicates the data type. This should be 1351 when sending updates to the media player.
