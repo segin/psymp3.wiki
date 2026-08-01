@@ -31,26 +31,26 @@ The following media players are known to implement the sending end of the interf
   * [http://wwwct.ttplayer.com/index.html TTPlayer]
   * [http://www.videolan.org/vlc/ VLC (VideoLan Client) Media Player]
 
-= Details =
+# Details
 
-The MsnMsgrUiManager Now Playing interface is rather straightforward. The sender program (the media player) sends a [http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx WM_COPYDATA] message to any and all windows matching the MsnMsgrUiManager window class using the [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx SendMessage]()  function.
+The MsnMsgrUiManager Now Playing interface is rather straightforward. The sender program (the media player) sends a [http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx](WM_COPYDATA) message to any and all windows matching the MsnMsgrUiManager window class using the [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx](SendMessage)()  function.
 
-The [http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx WM_COPYDATA] message type requires the use of the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx COPYDATASTRUCT] struct, which has three defined elements:
+The [http://msdn.microsoft.com/en-us/library/ms649011(VS.85).aspx](WM_COPYDATA) message type requires the use of the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx](COPYDATASTRUCT) struct, which has three defined elements:
   * dwData, which indicates the data type. This should be 1351 when sending updates to the media player.
   * cbData, which indicates the length of the data buffer (in bytes) pointed to by lpData, and finally
-  * lpData, which is a pointer to a buffer containing the data to be passed via [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx SendMessage]()
+  * lpData, which is a pointer to a buffer containing the data to be passed via [http://msdn.microsoft.com/en-us/library/ms644950(VS.85).aspx](SendMessage)()
 
 The actual message data passed via lpData is a wide-character string, terminated by a null character. The data fields are delimited by literal wide-character "\0" (literal backslash and literal zero, NOT a null-value wide character).
 
 The fields are described below:
 1.   `[iTunes extension]` Player name. If you don't really care, leave it empty.
-1.   Message type. There a number of things you could put here, but the only important value for this is "Music".
-1.   Status Enabled. Does the message enable or disable the now playing information? When announcing a new song, this is "1", and at the end of a song (to clear the now playing from the messenger), this is "0".
-1.   Format string. This is only really important for MSN Messenger and Windows Live Messenger. It is either string data to be used literally, or tokens referencing the argument strings, which come next. Each argument is referenced by it's argument number, starting with 0, enclosed in curly brackets (`"{" and "}"`).
-1.   Song Title. This is the first argument string, and is the title of the song.
-1.   Artist. This is the second argument string, and is the name of the song artist.
-1.   Album. This is the third argument string, and is the name of the album which the song is on.
-1.   WMContentID. This is the string "WMContentID".
+2.   Message type. There a number of things you could put here, but the only important value for this is "Music".
+3.   Status Enabled. Does the message enable or disable the now playing information? When announcing a new song, this is "1", and at the end of a song (to clear the now playing from the messenger), this is "0".
+4.   Format string. This is only really important for MSN Messenger and Windows Live Messenger. It is either string data to be used literally, or tokens referencing the argument strings, which come next. Each argument is referenced by it's argument number, starting with 0, enclosed in curly brackets (`"{" and "}"`).
+5.   Song Title. This is the first argument string, and is the title of the song.
+6.   Artist. This is the second argument string, and is the name of the song artist.
+7.   Album. This is the third argument string, and is the name of the album which the song is on.
+8.   WMContentID. This is the string "WMContentID".
 
 So, in order, the final string looks like this (remember, this is entirely literals, nothing here is really escaped):
 "1\02\03\04\05\06\07\08\0" 
@@ -59,9 +59,9 @@ Now, assume the following information:
 
   * Player: "PsyMP3"
   * Format: "PsyMP3: {1} - {0}"
-  * Artist: "[http://www.last.fm/music/DragonForce Dragonforce]"
-  * Title: "[http://www.last.fm/music/DragonForce/_/Through+the+Fire+and+Flames Through The Fire And Flames]"
-  * Album: "[http://www.last.fm/music/DragonForce/Inhuman+Rampage Inhuman Rampage]"
+  * Artist: "[http://www.last.fm/music/DragonForce](Dragonforce)"
+  * Title: "[http://www.last.fm/music/DragonForce/_/Through+the+Fire+and+Flames](Through The Fire And Flames)"
+  * Album: "[http://www.last.fm/music/DragonForce/Inhuman+Rampage](Inhuman Rampage)"
 
 Then you would get the string:
 
@@ -71,7 +71,7 @@ The format string is only used by Windows Live Messenger, and it would set the d
 
 You could omit the opening "PsyMP3" and start off with the first "\0"; the player name field there is an extension that originates from iTunes.
 
-Remember to escape the backslash in C strings, e.g. "\\0" in C (to get literal "\0")
+Remember to escape the backslash in C strings, e.g. "\\\\0" in C (to get literal "\0")
 
 Once you have the string formatted, set the lpData element in the [http://msdn.microsoft.com/en-us/library/ms649010(VS.85).aspx COPYDATASTRUCT] struct to be the pointer to the message string. Set the cpData field to be length of the string, in characters, doubled, with two added after that, or in C, (([http://msdn.microsoft.com/en-us/library/78zh94ax(VS.80).aspx wcslen](message) `*` 2) + 2). Finally, set the dwData element to 1351.
 
