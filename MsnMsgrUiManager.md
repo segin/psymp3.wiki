@@ -60,7 +60,7 @@ Now, assume the following information:
   * Player: "PsyMP3"
   * Format: "PsyMP3: {1} - {0}"
   * Artist: "[http://www.last.fm/music/DragonForce](Dragonforce)"
-  * Title: "[http://www.last.fm/music/DragonForce/_/Through+the+Fire+and+Flames](Through The Fire And Flames)"
+  * Title: "[Through The Fire And Flames](http://www.last.fm/music/DragonForce/_/Through+the+Fire+and+Flames)"
   * Album: "[Inhuman Rampage](http://www.last.fm/music/DragonForce/Inhuman+Rampage)"
 
 Then you would get the string:
